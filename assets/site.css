@@ -482,12 +482,6 @@ html.lenis, html.lenis body { height: auto; }
   .nav.is-open { z-index: 30; }
   .nav.is-open ul { display: flex; }
   .nav ul a { font-size: 17px; padding: 12px 14px; }
-  /* Home flow on a phone: name, builds, photos, then the longer About text, then contact. */
-  .home-about { order: 3; }
-  .page > .contact, main > .contact { order: 4; }
-  .page > footer { order: 5; }
-  /* The home page shows six builds on a phone; the rest are one tap away on the Builds page. */
-  .home-builds .tile:nth-child(n+7) { display: none; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .stat { padding: 14px 16px; }
   .stat b { font-size: 22px; }
@@ -502,3 +496,37 @@ html.lenis, html.lenis body { height: auto; }
 .shot-grid figure.is-portrait { justify-items: center; background: rgba(255, 255, 255, 0.03); border-radius: 12px; padding: 16px; }
 .shot-grid figure.is-portrait img { width: auto; max-width: 100%; max-height: 560px; }
 .shot-grid figcaption { font-size: 13.5px; color: var(--ink-soft); }
+
+/* Live mode pass (Kay, 2026-11-28). */
+/* The links beside a section heading are real buttons now, so they are easy to see and tap. */
+.section-head { align-items: center; }
+.section-head a.button { font-size: 14.5px; text-decoration: none; }
+/* Contact: LinkedIn and GitHub sit beside Send message, so the form stands alone at a comfortable width. */
+.contact-page.is-single { grid-template-columns: minmax(0, 760px); }
+.contact-form .actions { gap: 12px; }
+.contact-form .form-status { flex-basis: 100%; }
+.contact-form .form-status:empty { display: none; }
+@media (max-width: 700px) {
+  /* Home, before the name has slid into the bar: the bar shows the page links instead of sitting empty beside Menu.
+     The hidden name keeps its landing spot (taken out of the row, same place) because site.js measures it. */
+  .nav:has(.home.waits-for-hero:not(.is-docked)) { padding: 6px 8px; }
+  .nav:has(.home.waits-for-hero:not(.is-docked)) .nav-title { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); }
+  .nav:has(.home.waits-for-hero:not(.is-docked)) .nav-menu-button { display: none; }
+  .nav:has(.home.waits-for-hero:not(.is-docked)) ul { display: flex; position: static; flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: center;
+    width: 100%; min-height: 38px; gap: 0; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; background: none; border: 0; border-radius: 0; box-shadow: none; }
+  .nav:has(.home.waits-for-hero:not(.is-docked)) ul a { font-size: clamp(12.5px, 3.6vw, 14px); padding: 9px 5px; white-space: nowrap; }
+  /* Home flow on a phone: name, a short About me, builds, photos, contact. The second About paragraph lives on the About page. */
+  .home-about .prose p + p { display: none; }
+  /* Builds and photos each take one swipeable row, so the home page stays short on a small screen. */
+  .home-builds .tiles { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding-left: var(--gutter); }
+  .home-builds .tiles::-webkit-scrollbar { display: none; }
+  .home-builds .tile { flex: 0 0 78%; scroll-snap-align: start; }
+  .home-builds .tile .tags, .home-builds .tile .tile-links { display: none; }
+  .hero ~ .home-builds .tile p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .photo-slider:has(> .slider-track:not(.shots-track)) .slider-arrow { display: none; }
+  /* Contact form: Send message takes its own row, LinkedIn and GitHub share the row beneath. */
+  .contact-form .actions .button.primary { flex: 1 0 100%; justify-content: center; text-align: center; }
+  .contact-form .actions a.button { flex: 1 1 0; text-align: center; justify-content: center; }
+  .photo-slider > .slider-track:not(.shots-track) { grid-auto-columns: 40%; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding-left: var(--gutter); }
+}
