@@ -500,7 +500,14 @@ html.lenis, html.lenis body { height: auto; }
 /* Live mode pass (Kay, 2026-11-28). */
 /* The links beside a section heading are real buttons now, so they are easy to see and tap. */
 .section-head { align-items: center; }
-.section-head a.button { font-size: 14.5px; text-decoration: none; }
+.section-head a.button { font-size: 16px; padding: 10px 22px; text-decoration: none; }
+/* Home builds: the All builds button lines up with the right edge of the tile pictures (inset 9px inside each tile). */
+.home-builds .section-head a.button { margin-right: 9px; }
+/* Under the home builds: icons of the builds not shown, and the full count. */
+.more-builds { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding-right: 9px; text-decoration: none; }
+.more-builds-icons { display: flex; gap: 8px; }
+.more-builds-icons img { width: 34px; height: 34px; border-radius: 9px; display: block; }
+.more-builds .button { font-size: 16px; padding: 10px 22px; }
 /* Contact: LinkedIn and GitHub sit beside Send message, so the form stands alone at a comfortable width. */
 .contact-page.is-single { grid-template-columns: minmax(0, 760px); }
 .contact-form .actions { gap: 12px; }
@@ -525,6 +532,10 @@ html.lenis, html.lenis body { height: auto; }
   .home-builds .tile .tags, .home-builds .tile .tile-links { display: none; }
   .hero ~ .home-builds .tile p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .photo-slider:has(> .slider-track:not(.shots-track)) .slider-arrow { display: none; }
+  .home-builds .section-head a.button { margin-right: 0; }
+  .more-builds { justify-content: space-between; padding-right: 0; gap: 12px; }
+  .more-builds-icons img { width: 32px; height: 32px; }
+  .more-builds .button { white-space: nowrap; font-size: 15px; padding: 10px 18px; }
   /* Contact form: Send message takes its own row, LinkedIn and GitHub share the row beneath. */
   .contact-form .actions .button.primary { flex: 1 0 100%; justify-content: center; text-align: center; }
   .contact-form .actions a.button { flex: 1 1 0; text-align: center; justify-content: center; }
