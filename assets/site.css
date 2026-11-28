@@ -79,7 +79,7 @@ img { max-width: 100%; }
 .prose { display: grid; gap: 18px; }
 .prose p { margin: 0; color: var(--ink-body); text-wrap: pretty; }
 .muted { color: var(--ink-soft); }
-.label { font-family: var(--font-label); font-size: 13px; color: var(--ink-soft); }
+.label { font-family: var(--font-label); font-size: 15px; color: var(--ink-soft); }
 h2.section-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.1; letter-spacing: -0.04em; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .section-head a { font-size: 17px; color: var(--ink); text-decoration-color: var(--ink-soft); }
@@ -150,8 +150,8 @@ h2.section-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.
 .story dt { font-family: var(--font-label); font-size: 13px; color: var(--ink-soft); }
 .story dd { margin: 0; font-size: 16px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; counter-reset: step; }
-.steps li { position: relative; counter-increment: step; padding: 16px; font-size: 15px; display: grid; gap: 8px; align-content: start; }
-.steps li::before { content: counter(step); font-family: var(--font-label); font-size: 13px; color: var(--accent); }
+.steps li { position: relative; counter-increment: step; padding: 18px; font-size: 16.5px; display: grid; gap: 8px; align-content: start; }
+.steps li::before { content: counter(step); font-family: var(--font-label); font-size: 16px; color: var(--accent); }
 .steps li:not(:last-child)::after {
   content: ""; position: absolute; top: 50%; right: -9px; width: 8px; height: 1px; background: var(--edge-strong);
 }
@@ -168,10 +168,10 @@ h2.section-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.
 .empty-shots p { margin: 0; }
 .next-up { padding: clamp(20px, 3vw, 28px); display: grid; gap: 8px; }
 .next-up .label { color: var(--accent); }
-.next-up p { margin: 0; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; max-width: 52ch; }
+.next-up p { margin: 0; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; }
 .build-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--edge); padding-top: 20px; }
 .build-pager a { text-decoration: none; display: grid; gap: 2px; }
-.build-pager a span { font-size: 13px; color: var(--ink-soft); }
+.build-pager a span { font-size: 15px; color: var(--ink-soft); }
 .build-pager a b { font-weight: 500; font-size: 18px; }
 .build-pager a:last-child { text-align: right; margin-left: auto; }
 
@@ -496,6 +496,12 @@ html.lenis, html.lenis body { height: auto; }
 .shot-grid figure.is-portrait { justify-items: center; background: rgba(255, 255, 255, 0.03); border-radius: 12px; padding: 16px; }
 .shot-grid figure.is-portrait img { width: auto; max-width: 100%; max-height: 560px; }
 .shot-grid figcaption { font-size: 13.5px; color: var(--ink-soft); }
+/* Screenshots (2026-11-28): two to a row with room between them; each sits in its own frosted frame with its caption on top in readable type. */
+.shot-grid { gap: clamp(22px, 2.6vw, 36px); }
+.shot-grid figure { gap: 14px; padding: clamp(14px, 1.5vw, 20px); border-radius: 16px; background: var(--glass); border: 1px solid var(--edge); }
+.shot-grid figure.is-portrait { padding: clamp(14px, 1.5vw, 20px); background: var(--glass); }
+.shot-grid figcaption { order: -1; font-size: 16.5px; line-height: 1.4; color: var(--ink); justify-self: start; }
+.shot-grid img { border-radius: 10px; }
 
 /* Live mode pass (Kay, 2026-11-28). */
 /* The links beside a section heading are real buttons now, so they are easy to see and tap. */
