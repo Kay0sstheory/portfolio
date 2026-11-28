@@ -168,6 +168,10 @@ h2.section-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.
 .empty-shots p { margin: 0; }
 .next-up { padding: clamp(20px, 3vw, 28px); display: grid; gap: 8px; }
 .next-up .label { color: var(--accent); }
+.next-up ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; }
+.next-up li { font-size: clamp(17px, 1.9vw, 20px); line-height: 1.45; padding: 12px 0 12px 26px; position: relative; border-top: 1px solid var(--edge); }
+.next-up li:first-child { border-top: 0; }
+.next-up li::before { content: ""; position: absolute; left: 4px; top: calc(12px + 0.72em - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .next-up p { margin: 0; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; }
 .build-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--edge); padding-top: 20px; }
 .build-pager a { text-decoration: none; display: grid; gap: 2px; }
