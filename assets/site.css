@@ -518,8 +518,20 @@ html.lenis, html.lenis body { height: auto; }
 .more-builds { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding-right: 9px; text-decoration: none; }
 .more-builds-icons { display: flex; gap: 8px; }
 .more-builds-icons img { width: 34px; height: 34px; border-radius: 9px; display: block; }
-/* Contact: LinkedIn and GitHub sit beside Send message, so the form stands alone at a comfortable width. */
-.contact-page.is-single { grid-template-columns: minmax(0, 760px); }
+/* Contact: LinkedIn and GitHub sit to the right of the form with their icons, in view without scrolling. */
+.contact-page.is-single { grid-template-columns: minmax(0, 760px) minmax(180px, 240px); }
+.contact-profiles { display: grid; gap: 14px; padding-top: 8px; }
+.contact-profiles p { margin: 0; }
+.contact-profiles .actions { display: grid; gap: 12px; }
+.profile-link { display: inline-flex; align-items: center; gap: 10px; }
+.profile-icon { width: 20px; height: 20px; flex: none; }
+@media (max-width: 760px) {
+  /* Phone: the two profiles come first, side by side, so they are on the first screen above the form. */
+  .contact-page.is-single { grid-template-columns: minmax(0, 1fr); }
+  .contact-profiles { order: -1; padding-top: 0; }
+  .contact-profiles .actions { grid-template-columns: 1fr 1fr; }
+  .contact-profiles .profile-link { justify-content: center; }
+}
 .contact-form .actions { gap: 12px; }
 .contact-form .form-status { flex-basis: 100%; }
 .contact-form .form-status:empty { display: none; }
@@ -546,9 +558,7 @@ html.lenis, html.lenis body { height: auto; }
   .more-builds { justify-content: space-between; padding-right: 0; gap: 12px; }
   .more-builds-icons img { width: 32px; height: 32px; }
   .more-builds .button { white-space: nowrap; }
-  /* Contact form: Send message takes its own row, LinkedIn and GitHub share the row beneath. */
   .contact-form .actions .button.primary { flex: 1 0 100%; justify-content: center; text-align: center; }
-  .contact-form .actions a.button { flex: 1 1 0; text-align: center; justify-content: center; }
   .photo-slider > .slider-track:not(.shots-track) { grid-auto-columns: 40%; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding-left: var(--gutter); }
 }
 
